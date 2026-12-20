@@ -24,7 +24,8 @@ jobs:
       - name: Sync Facebook pages
         continue-on-error: true
         env:
-          DAYS_BACK: "365"
+          DAYS_BACK: "1095"
+          FB_KEEP_ALL: "1"
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
