@@ -7,10 +7,11 @@ Facebook 专页抓取 —— 搭配 sync_content.py 使用
       新加的会开始抓,从名单拿掉的会停抓(旧帖子留着,只是不显示)。
 
 省钱设计:不用 Apify 的日期筛选(那个每篇加价),抓回来后自己按 DAYS_BACK 过滤;
-每个专页最多抓 RESULTS_LIMIT 篇(预设 10),最多抓 MAX_PAGES 个专页(预设 5)。
+目标是全部专页合起来约 TARGET_POSTS 篇(预设 30):1 个专页抓 30 篇,2 个各 15 篇,3 个以上各 10 篇。
+最多抓 MAX_PAGES 个专页(预设 5)。抓回来的都会入库,不会因为互动低就丢掉;页面上照爆款倍数排序。
 
 Env(必填): APIFY_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
-Env(可选): DAYS_BACK, RESULTS_LIMIT, MAX_PAGES, 以及 sync_content.py 的其他门槛
+Env(可选): DAYS_BACK, TARGET_POSTS, RESULTS_LIMIT, MAX_PAGES, 以及 sync_content.py 的其他门槛
 """
 
 import os
@@ -21,12 +22,12 @@ from datetime import datetime, timedelta, timezone
 
 # 要在 import sync_content 之前设好,它一载入就会读这些值
 os.environ["TRACKER"] = "FB"
-os.environ["RESULTS_LIMIT"] = os.environ.get("RESULTS_LIMIT") or "10"
 
 import sync_content as sc  # noqa: E402
 
 LIST_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "facebook_competitors.txt")
 MAX_PAGES = int(os.environ.get("MAX_PAGES") or "5")
+TARGET_POSTS = int(os.environ.get("TARGET_POSTS") or "30")
 
 
 def _safe_print(*args, **kw):
@@ -157,6 +158,9 @@ def main():
         print("[FB] 名单是空的,跳过。")
         return
     print(f"[FB] {len(names)} 个专页: {', '.join(names)}")
+    each = int(os.environ.get("RESULTS_LIMIT") or max(10, -(-TARGET_POSTS // len(names))))
+    sc.RESULTS_LIMIT = sc.TOP_N_PER_COMP = sc.MAX_PER_COMP = each
+    print(f"[FB] 每个专页抓最新 {each} 篇")
     start = [{"url": f"https://www.facebook.com/{n}"} for n in names]
 
     pages = sc.run_actor(token, "apify~facebook-pages-scraper",

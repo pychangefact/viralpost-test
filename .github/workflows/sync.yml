@@ -16,6 +16,10 @@ jobs:
           python-version: "3.12"
       - name: Sync competitors
         env:
+          DAYS_BACK: "365"
+          RESULTS_LIMIT: "30"
+          TOP_N_PER_COMP: "30"
+          MAX_PER_COMP: "30"
           TRACKER: IG
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
