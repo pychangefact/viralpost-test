@@ -7,8 +7,8 @@ Facebook 专页抓取 —— 搭配 sync_content.py 使用
       新加的会开始抓,从名单拿掉的会停抓(旧帖子留着,只是不显示)。
 
 省钱设计:不用 Apify 的日期筛选(那个每篇加价),抓回来后自己按 DAYS_BACK 过滤;
-全部专页合起来抓约 TARGET_POSTS 篇(预设 30):1 个专页抓 30 篇,2 个各 15 篇,3 个以上各 10 篇。
-最多抓 MAX_PAGES 个专页(预设 5)。哪些入库,用 sync_content.py 原本的爆款公式,跟 Instagram 一样。
+全部专页合起来抓约 TARGET_POSTS 篇(预设 30):1 个专页抓 30 篇,2 个各 15 篇。
+最多抓 MAX_PAGES 个专页(预设 2)。哪些入库,用 sync_content.py 原本的爆款公式,跟 Instagram 一样。
 只有设了 FB_KEEP_ALL=1 才会全部入库,不筛选。
 
 Env(必填): APIFY_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
@@ -27,7 +27,7 @@ os.environ["TRACKER"] = "FB"
 import sync_content as sc  # noqa: E402
 
 LIST_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "facebook_competitors.txt")
-MAX_PAGES = int(os.environ.get("MAX_PAGES") or "5")
+MAX_PAGES = int(os.environ.get("MAX_PAGES") or "2")
 TARGET_POSTS = int(os.environ.get("TARGET_POSTS") or "30")
 
 
