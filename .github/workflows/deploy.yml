@@ -29,6 +29,15 @@ jobs:
           BRAND: ${{ vars.BRAND }}
           SYNC_DAY: ${{ vars.SYNC_DAY }}
         run: python generate_dashboard.py
+      - name: Build Facebook page
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          BRAND: ${{ vars.BRAND }}
+          SYNC_DAY: ${{ vars.SYNC_DAY }}
+        run: python generate_facebook_page.py
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"

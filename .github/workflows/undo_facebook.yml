@@ -1,0 +1,22 @@
+name: Undo Facebook
+
+# 只能手动按。只删除 Supabase 里的 Facebook 资料,不碰 Instagram。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  undo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Delete Facebook data only
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python undo_facebook.py
