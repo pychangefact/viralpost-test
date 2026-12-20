@@ -417,7 +417,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </select>
     <button class="btn" id="fVideo"><svg class="ic"><use href="#i-video"/></svg>只看视频</button>
 
-    <a class="btn" href="facebook.html" target="_top" title="Facebook 竞争对手">Facebook</a>
     <a class="btn" href="team.html" target="_top" title="工作台"><svg class="ic"><use href="#i-users"/></svg>工作台</a>
   </div>
   <div class="trow"><div class="tabs" id="tabs"></div>
@@ -1258,7 +1257,6 @@ def main():
 
     print("Fetching posts from Supabase...")
     rows = fetch_posts(svc)
-    rows = [r for r in rows if r.get("tracker") != "FB"]  # Facebook 帖子在 facebook.html
     print(f"  {len(rows)} rows")
     posts = [normalize(r) for r in rows]
     posts = [p for p in posts if p]
